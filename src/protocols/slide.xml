@@ -6,7 +6,7 @@
 
     SPDX-License-Identifier: LGPL-2.1-or-later
   ]]></copyright>
-  <interface name="org_kde_kwin_slide_manager" version="1">
+  <interface name="org_kde_kwin_slide_manager" version="2">
       <request name="create">
           <arg name="id" type="new_id" interface="org_kde_kwin_slide"/>
           <arg name="surface" type="object" interface="wl_surface"/>
@@ -15,7 +15,7 @@
           <arg name="surface" type="object" interface="wl_surface"/>
       </request>
   </interface>
-  <interface name="org_kde_kwin_slide" version="1">
+  <interface name="org_kde_kwin_slide" version="2">
       <description summary="slide a surface from a location to another">
         Ask the compositor to move the surface from a location to another
         with a slide animation.
@@ -36,6 +36,23 @@
       </request>
       <request name="set_offset">
         <arg name="offset" type="int"/>
+      </request>
+      <request name="set_origin" since="2">
+        <description summary="set the area the surface opens from">
+          Tells the compositor where the item that opens this surface is, such
+          as a button in a panel, so it can animate the surface out of and
+          back towards it instead of sliding it in from an edge.
+
+          The rectangle is in the surface-local coordinates of the given
+          surface, usually the one that contains the item, such as the panel.
+          A width or height of 0 unsets it. Like the location and offset, it
+          is applied on the next commit.
+        </description>
+        <arg name="surface" type="object" interface="wl_surface" summary="surface that contains the item"/>
+        <arg name="x" type="int" summary="x coordinate, local to the given surface"/>
+        <arg name="y" type="int" summary="y coordinate, local to the given surface"/>
+        <arg name="width" type="int" summary="width"/>
+        <arg name="height" type="int" summary="height"/>
       </request>
       <request name="release" type="destructor">
         <description summary="release the slide object"/>
