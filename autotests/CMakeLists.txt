@@ -9,7 +9,7 @@ foreach(PROTOCOL IN LISTS PROTOCOLS)
     set(SERVER_HEADER ${PROTOCOL_BASENAME}-server-protocol.h)
     set(CODE ${PROTOCOL_BASENAME}-protocol.c)
     add_test(NAME ${PROTOCOL_BASENAME}_client-header COMMAND Wayland::Scanner --strict client-header ${PROTOCOL} ${CLIENT_HEADER})
-    add_test(NAME ${PROTOCOL_BASENAME}_server-header COMMAND Wayland::Scanner --strict client-header ${PROTOCOL} ${SERVER_HEADER})
+    add_test(NAME ${PROTOCOL_BASENAME}_server-header COMMAND Wayland::Scanner --strict server-header ${PROTOCOL} ${SERVER_HEADER})
     add_test(NAME ${PROTOCOL_BASENAME}_code COMMAND Wayland::Scanner --strict private-code ${PROTOCOL} ${CODE})
     set_tests_properties(${PROTOCOL_BASENAME}_client-header ${PROTOCOL_BASENAME}_server-header ${PROTOCOL_BASENAME}_code PROPERTIES FIXTURES_SETUP ${PROTOCOL_BASENAME}_protocol)
     # fail if there is any warning from wayland-scanner
